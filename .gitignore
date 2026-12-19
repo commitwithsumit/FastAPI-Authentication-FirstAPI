@@ -5,3 +5,7 @@ blog-env
 .env
 .env.*
 !.env.example
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
