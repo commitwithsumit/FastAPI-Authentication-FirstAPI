@@ -1,10 +1,18 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from datetime import datetime, timedelta, timezone
 from blog import schemas
 import jwt
 from jwt.exceptions import InvalidTokenError
 
 
-SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY or not SECRET_KEY.strip():
+    raise RuntimeError("SECRET_KEY environment variable is required")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
