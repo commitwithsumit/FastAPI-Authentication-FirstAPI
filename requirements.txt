@@ -2,3 +2,7 @@ fastapi
 uvicorn
 sqlalchemy
 passlib
+PyJWT
+python-multipart
+bcrypt
+python-dotenv

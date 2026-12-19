@@ -1,2 +1,7 @@
 blog.db
 blog-env
+
+# Environment variables
+.env
+.env.*
+!.env.example
